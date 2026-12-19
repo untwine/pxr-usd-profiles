@@ -1,167 +1,101 @@
-set(PXR_PREFIX pxr/usd)
-set(PXR_PACKAGE usdProfiles)
+cmake_minimum_required(VERSION 3.23...4.2)
 
-pxr_library(usdProfiles
-    INCLUDE_SCHEMA_FILES
+# Default build type value.
+set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the build type")
 
-    LIBRARIES
-        arch
-        tf
-        plug
-        vt
-        js
-        sdf
-        usd
-
-    PUBLIC_CLASSES
-        claimsAPI
-        profileRegistry
-        profilesDocUtils
-        tokens
-
-    PUBLIC_HEADERS
-        api.h
-
-    PYMODULE_CPPFILES
-        wrapClaimsAPI.cpp
-        wrapProfileRegistry.cpp
-        wrapProfilesDocUtils.cpp
-        wrapTokens.cpp
-
-    PYMODULE_FILES
-        __init__.py
+project(pxr-usd-profiles
+    VERSION 0.26.11
+    HOMEPAGE_URL "https://github.com/untwine/pxr-usd-profiles"
+    LANGUAGES C CXX
 )
 
-pxr_build_test(testUsdProfilesRegistry
-    LIBRARIES
-        tf
-        js
-        vt
-        usdProfiles
-    CPPFILES
-        testenv/testUsdProfilesRegistry.cpp
-)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-pxr_register_test(testUsdProfilesRegistry
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesRegistry"
-    TESTENV testenv/testUsdProfilesRegistry
-)
+# Default options.
+option(BUILD_SHARED_LIBS "Build Shared Library" ON)
+option(BUILD_PYTHON_BINDINGS "Build Python Bindings" ON)
+option(BUILD_TESTS "Build tests" OFF)
+option(ENABLE_PRECOMPILED_HEADERS "Enable precompiled headers." OFF)
 
-pxr_build_test(testUsdProfilesProfiles
-    LIBRARIES
-        tf
-        js
-        vt
-        sdf
-        usd
-        usdProfiles
-    CPPFILES
-        testenv/testUsdProfilesProfiles.cpp
-)
-
-pxr_register_test(testUsdProfilesProfiles
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesProfiles"
-    TESTENV testenv/testUsdProfilesRegistry
-)
-
-pxr_build_test(testUsdProfilesClaimsAPI
-    LIBRARIES
-        tf
-        vt
-        sdf
-        usd
-        usdProfiles
-    CPPFILES
-        testenv/testUsdProfilesClaimsAPI.cpp
-)
-
-pxr_register_test(testUsdProfilesClaimsAPI
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesClaimsAPI"
-)
-
-pxr_build_test(testUsdProfilesSchemaImplication
-    LIBRARIES
-        tf
-        vt
-        sdf
-        usd
-        usdProfiles
-    CPPFILES
-        testenv/testUsdProfilesSchemaImplication.cpp
-)
-
-pxr_register_test(testUsdProfilesSchemaImplication
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesSchemaImplication"
-)
-
-# Side-installed test plugin providing a minimal SdfFileFormat subclass plus
-# its own seeded capability sub-graph. Lets us regress the file-format ->
-# capability implication machinery without depending on any optional plugin
-# (e.g. usdMtlx).
-pxr_build_test_plugin(TestUsdProfilesPhonyFileFormat
-    INSTALL_PREFIX UsdProfilesPlugins
-    LIBRARIES
-        sdf
-        tf
-    CPPFILES
-        testenv/TestUsdProfilesPhonyFileFormat.cpp
-)
-
-pxr_build_test(testUsdProfilesFileFormatImplication
-    LIBRARIES
-        arch
-        plug
-        tf
-        vt
-        sdf
-        usd
-        usdProfiles
-    CPPFILES
-        testenv/testUsdProfilesFileFormatImplication.cpp
-)
-
-# This test relies on a plugin built specifically for this test.
-# The build system currently doesn't support this for static library
-# builds, so we only enable this test on shared library builds.
-if (BUILD_SHARED_LIBS)
-    pxr_register_test(testUsdProfilesFileFormatImplication
-        COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesFileFormatImplication"
-        TESTENV testenv/testUsdProfilesFileFormatImplication
-    )
+if (NOT BUILD_SHARED_LIBS)
+    add_compile_definitions(PXR_STATIC)
 endif()
 
-pxr_test_scripts(
-    testenv/testUsdProfilesRegistryPy.py
-    testenv/testUsdProfilesProfilesPy.py
-    testenv/testUsdProfilesClaimsAPIPy.py
-    testenv/testUsdProfilesSchemaImplicationPy.py
-    testenv/testUsdProfilesFileFormatImplicationPy.py
+include(GNUInstallDirs)
+
+if (NOT MSVC)
+    # Match upstream's baselines: Apple's clang and aarch64 GCC otherwise fuse multiply-adds.
+    add_compile_options(-ffp-contract=off)
+endif()
+
+if (WIN32)
+    # Prevent WinDef.h from defining min/max macros.
+    add_definitions(-DNOMINMAX)
+
+    # Exclude unnecessary Windows APIs for faster builds and fewer macro conflicts.
+    add_definitions(-DWIN32_LEAN_AND_MEAN)
+
+    # Disable /Zc:inline in VS 2019+ to retain "arch_ctor_<name>" symbols in release.
+    # https://developercommunity.visualstudio.com/t/914943
+    if (MSVC_VERSION GREATER_EQUAL 1920)
+        set(CMAKE_CXX_FLAGS "/Zc:inline- ${CMAKE_CXX_FLAGS}")
+    else()
+        set(CMAKE_CXX_FLAGS "/Zc:inline ${CMAKE_CXX_FLAGS}")
+    endif()
+
+    # Disable harmless Visual Studio warning C4003 (non-standard preprocessor).
+    # https://developercommunity.visualstudio.com/t/364698
+    set(CMAKE_CXX_FLAGS "/wd4003 ${CMAKE_CXX_FLAGS}")
+endif()
+
+find_package(pxr-arch 0.26.11 EXACT REQUIRED)
+find_package(pxr-tf 0.26.11 EXACT REQUIRED)
+find_package(pxr-plug 0.26.11 EXACT REQUIRED)
+find_package(pxr-vt 0.26.11 EXACT REQUIRED)
+find_package(pxr-js 0.26.11 EXACT REQUIRED)
+find_package(pxr-sdf 0.26.11 EXACT REQUIRED)
+find_package(pxr-usd 0.26.11 EXACT REQUIRED)
+
+if(BUILD_PYTHON_BINDINGS)
+    add_compile_definitions(PXR_PYTHON_SUPPORT_ENABLED=1)
+    find_package(pxr-boost 0.26.11 EXACT REQUIRED)
+
+    if (NOT CMAKE_INSTALL_PYTHON_LIBDIR)
+        set(py_version "${Python_VERSION_MAJOR}.${Python_VERSION_MINOR}")
+        set(CMAKE_INSTALL_PYTHON_LIBDIR
+            "${CMAKE_INSTALL_LIBDIR}/python${py_version}/site-packages"
+            CACHE INTERNAL "Installation Python library path.")
+    endif ()
+endif()
+
+add_subdirectory(src)
+
+# Build and setup tests if required.
+if (BUILD_TESTS)
+    # Python is needed to run the tests.
+    find_package(Python COMPONENTS Interpreter Development REQUIRED)
+
+    enable_testing()
+    add_subdirectory(test)
+endif()
+
+include(CMakePackageConfigHelpers)
+
+configure_package_config_file(
+    "cmake/pxr-usd-profiles-config.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/pxr-usd-profiles-config.cmake"
+    INSTALL_DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/cmake/pxr-usd-profiles
 )
 
-pxr_register_test(testUsdProfilesRegistryPy
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesRegistryPy"
-    TESTENV testenv/testUsdProfilesRegistry
+write_basic_package_version_file(
+    "pxr-usd-profiles-config-version.cmake"
+    COMPATIBILITY AnyNewerVersion
 )
 
-pxr_register_test(testUsdProfilesProfilesPy
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesProfilesPy"
-    TESTENV testenv/testUsdProfilesRegistry
-)
-
-pxr_register_test(testUsdProfilesClaimsAPIPy
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesClaimsAPIPy"
-)
-
-pxr_register_test(testUsdProfilesSchemaImplicationPy
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesSchemaImplicationPy"
-)
-
-pxr_register_test(testUsdProfilesFileFormatImplicationPy
-    PYTHON
-    COMMAND "${CMAKE_INSTALL_PREFIX}/tests/testUsdProfilesFileFormatImplicationPy"
-    TESTENV testenv/testUsdProfilesFileFormatImplication
+install(
+    FILES
+    "${CMAKE_CURRENT_BINARY_DIR}/pxr-usd-profiles-config.cmake"
+    "${CMAKE_CURRENT_BINARY_DIR}/pxr-usd-profiles-config-version.cmake"
+    DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/cmake/pxr-usd-profiles
 )

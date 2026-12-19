@@ -1,0 +1,64 @@
+[build-system]
+requires = [
+    "scikit-build-core",
+    "pxr-arch-dev==26.11.*",
+    "pxr-tf-dev==26.11.*",
+    "pxr-plug-dev==26.11.*",
+    "pxr-vt-dev==26.11.*",
+    "pxr-js-dev==26.11.*",
+    "pxr-sdf-dev==26.11.*",
+    "pxr-usd-dev==26.11.*",
+    "pxr-boost-dev==26.11.*"
+]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "pxr-usd-profiles"
+version = "26.11.1"
+description = "Profile and capability schemas used in OpenUSD"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "LicenseRef-TOST-1.0"
+maintainers = [{ name = "Untwine" }]
+license-files = ["LICENSE.txt", "NOTICE.txt"]
+keywords = ["pixar", "open-usd"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows :: Windows 10",
+]
+dependencies = [
+    "pxr-arch==26.11.*",
+    "pxr-tf==26.11.*",
+    "pxr-plug==26.11.*",
+    "pxr-vt==26.11.*",
+    "pxr-js==26.11.*",
+    "pxr-sdf==26.11.*",
+    "pxr-usd==26.11.*",
+    "pxr-boost==26.11.*"
+]
+
+[project.urls]
+Repository = "https://github.com/untwine/pxr-usd-profiles"
+Issues = "https://github.com/untwine/pxr-usd-profiles/issues"
+Changelog = "https://github.com/untwine/pxr-usd-profiles/releases"
+Documentation = "https://openusd.org"
+Upstream = "https://github.com/PixarAnimationStudios/OpenUSD"
+
+[tool.scikit-build]
+cmake.version = ">=3.23,<4.3"
+cmake.args = [
+    "-DBUILD_TESTS=OFF",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DBUILD_PYTHON_BINDINGS=ON",
+    "-DCMAKE_INSTALL_LIBDIR=pxr/.libs",
+    "-DCMAKE_INSTALL_INCLUDEDIR=pxr-usd-profiles/include",
+    "-DCMAKE_INSTALL_DATAROOTDIR=pxr-usd-profiles",
+    "-DCMAKE_INSTALL_PYTHON_LIBDIR=.",
+
+    # Aligned operator delete (used by TBB) requires macOS 10.13+
+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.13"
+]
+wheel.exclude = ["pxr-usd-profiles"]
+sdist.exclude = ["test", ".github"]
