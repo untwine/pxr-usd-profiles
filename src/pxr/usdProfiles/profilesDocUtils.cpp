@@ -4,13 +4,13 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/profilesDocUtils.h"
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/base/tf/stringUtils.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/vt/dictionary.h"
-#include "pxr/base/vt/value.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/profilesDocUtils.h>
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/tf/stringUtils.h>
+#include <pxr/tf/token.h>
+#include <pxr/vt/dictionary.h>
+#include <pxr/vt/value.h>
 
 #include <algorithm>
 #include <map>
@@ -20,7 +20,7 @@
 #include <unordered_map>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 namespace {
 
@@ -465,4 +465,4 @@ UsdProfilesDot()
     return _RenderDot(m);
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE

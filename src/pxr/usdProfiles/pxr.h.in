@@ -1,0 +1,59 @@
+// Copyright 2016 Pixar
+//
+// Licensed under the terms set forth in the LICENSE.txt file available at
+// https://openusd.org/license.
+//
+
+#ifndef PXR_USDPROFILES_H
+#define PXR_USDPROFILES_H
+
+#include <pxr/arch/pxr.h>
+#include <pxr/tf/pxr.h>
+#include <pxr/plug/pxr.h>
+#include <pxr/vt/pxr.h>
+#include <pxr/js/pxr.h>
+#include <pxr/sdf/pxr.h>
+#include <pxr/usd/pxr.h>
+
+#ifdef PXR_PYTHON_SUPPORT_ENABLED
+#include <pxr/boost/python/common.hpp>
+#endif
+
+#define USDPROFILES_MAJOR_VERSION @PROJECT_VERSION_MAJOR@
+#define USDPROFILES_MINOR_VERSION @PROJECT_VERSION_MINOR@
+#define USDPROFILES_PATCH_VERSION @PROJECT_VERSION_PATCH@
+
+#define USDPROFILES_VERSION (USDPROFILES_MAJOR_VERSION * 10000 \
+                           + USDPROFILES_MINOR_VERSION * 100   \
+                           + USDPROFILES_PATCH_VERSION)
+
+#define PXR_NS pxr
+#define USDPROFILES_INTERNAL_NS pxrInternal_v@PROJECT_VERSION_MAJOR@_@PROJECT_VERSION_MINOR@_@PROJECT_VERSION_PATCH@__pxrReserved__
+#define PXR_NS_GLOBAL ::PXR_NS
+
+namespace USDPROFILES_INTERNAL_NS { }
+
+namespace PXR_NS {
+    using namespace USDPROFILES_INTERNAL_NS;
+}
+
+// Import direct dependencies into usdProfiles's internal namespace.
+// This keeps resolution correct if package versions ever drift.
+namespace USDPROFILES_INTERNAL_NS {
+    using namespace ARCH_INTERNAL_NS;
+    using namespace TF_INTERNAL_NS;
+    using namespace PLUG_INTERNAL_NS;
+    using namespace VT_INTERNAL_NS;
+    using namespace JS_INTERNAL_NS;
+    using namespace SDF_INTERNAL_NS;
+    using namespace USD_INTERNAL_NS;
+#ifdef PXR_PYTHON_SUPPORT_ENABLED
+    using namespace BOOST_INTERNAL_NS;
+#endif
+}
+
+#define USDPROFILES_NAMESPACE_OPEN_SCOPE   namespace USDPROFILES_INTERNAL_NS {
+#define USDPROFILES_NAMESPACE_CLOSE_SCOPE  }
+#define USDPROFILES_NAMESPACE_USING_DIRECTIVE using namespace PXR_NS;
+
+#endif // PXR_USDPROFILES_H

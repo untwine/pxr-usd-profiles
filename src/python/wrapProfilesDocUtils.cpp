@@ -4,20 +4,20 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/profilesDocUtils.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/profilesDocUtils.h>
 
-#include "pxr/external/boost/python/def.hpp"
-#include "pxr/external/boost/python/dict.hpp"
-#include "pxr/external/boost/python/extract.hpp"
-#include "pxr/external/boost/python/list.hpp"
-#include "pxr/external/boost/python/object.hpp"
-#include "pxr/external/boost/python/stl_iterator.hpp"
+#include <pxr/boost/python/def.hpp>
+#include <pxr/boost/python/dict.hpp>
+#include <pxr/boost/python/extract.hpp>
+#include <pxr/boost/python/list.hpp>
+#include <pxr/boost/python/object.hpp>
+#include <pxr/boost/python/stl_iterator.hpp>
 
 #include <map>
 #include <string>
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDPROFILES_NAMESPACE_USING_DIRECTIVE
 
 using namespace pxr_boost::python;
 

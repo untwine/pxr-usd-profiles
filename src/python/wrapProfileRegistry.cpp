@@ -4,30 +4,30 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/base/tf/pyEnum.h"
-#include "pxr/base/tf/pyResultConversions.h"
-#include "pxr/base/tf/pySingleton.h"
-#include "pxr/base/tf/type.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/tf/pyEnum.h>
+#include <pxr/tf/pyResultConversions.h>
+#include <pxr/tf/pySingleton.h>
+#include <pxr/tf/type.h>
 
-#include "pxr/base/js/json.h"
+#include <pxr/js/json.h>
 
-#include "pxr/external/boost/python/class.hpp"
-#include "pxr/external/boost/python/dict.hpp"
-#include "pxr/external/boost/python/enum.hpp"
-#include "pxr/external/boost/python/list.hpp"
-#include "pxr/external/boost/python/scope.hpp"
-#include "pxr/external/boost/python/tuple.hpp"
+#include <pxr/boost/python/class.hpp>
+#include <pxr/boost/python/dict.hpp>
+#include <pxr/boost/python/enum.hpp>
+#include <pxr/boost/python/list.hpp>
+#include <pxr/boost/python/scope.hpp>
+#include <pxr/boost/python/tuple.hpp>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 USDPROFILES_API void Usd_ProfilesRegistryTestClear();
 USDPROFILES_API bool Usd_ProfilesRegistryTestLoadFromFile(
     const std::string& filePath,
     std::vector<std::string>* errors = nullptr);
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDPROFILES_NAMESPACE_USING_DIRECTIVE
 
 using namespace pxr_boost::python;
 

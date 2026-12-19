@@ -4,9 +4,9 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdProfiles/tokens.h"
+#include <pxr/usdProfiles/tokens.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 UsdProfilesTokensType::UsdProfilesTokensType() :
     enhancement("enhancement", TfToken::Immortal),
@@ -24,4 +24,4 @@ UsdProfilesTokensType::UsdProfilesTokensType() :
 
 TfStaticData<UsdProfilesTokensType> UsdProfilesTokens;
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE

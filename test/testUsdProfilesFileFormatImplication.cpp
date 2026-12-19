@@ -5,28 +5,28 @@
 // https://openusd.org/license.
 //
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/claimsAPI.h"
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/usd/usdProfiles/tokens.h"
-#include "pxr/usd/usd/colorSpaceAPI.h"
-#include "pxr/usd/usd/stage.h"
-#include "pxr/usd/sdf/layer.h"
-#include "pxr/usd/sdf/path.h"
-#include "pxr/base/arch/systemInfo.h"
-#include "pxr/base/plug/plugin.h"
-#include "pxr/base/plug/registry.h"
-#include "pxr/base/tf/diagnostic.h"
-#include "pxr/base/tf/stringUtils.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/tf/type.h"
-#include "pxr/base/vt/dictionary.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/claimsAPI.h>
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/usdProfiles/tokens.h>
+#include <pxr/usd/colorSpaceAPI.h>
+#include <pxr/usd/stage.h>
+#include <pxr/sdf/layer.h>
+#include <pxr/sdf/path.h>
+#include <pxr/arch/systemInfo.h>
+#include <pxr/plug/plugin.h>
+#include <pxr/plug/registry.h>
+#include <pxr/tf/diagnostic.h>
+#include <pxr/tf/stringUtils.h>
+#include <pxr/tf/token.h>
+#include <pxr/tf/type.h>
+#include <pxr/vt/dictionary.h>
 
 #include <cstdio>
 #include <set>
 #include <string>
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDPROFILES_NAMESPACE_USING_DIRECTIVE
 
 using QS = UsdProfileRegistry::QueryStatus;
 

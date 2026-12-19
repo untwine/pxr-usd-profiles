@@ -4,14 +4,14 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdProfiles/claimsAPI.h"
-#include "pxr/usd/usd/schemaRegistry.h"
-#include "pxr/usd/usd/typed.h"
+#include <pxr/usdProfiles/claimsAPI.h>
+#include <pxr/usd/schemaRegistry.h>
+#include <pxr/usd/typed.h>
 
-#include "pxr/usd/sdf/types.h"
-#include "pxr/usd/sdf/assetPath.h"
+#include <pxr/sdf/types.h>
+#include <pxr/sdf/assetPath.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 // Register the schema with the TfType system.
 TF_REGISTRY_FUNCTION(TfType)
@@ -99,33 +99,33 @@ UsdProfilesClaimsAPI::GetSchemaAttributeNames(bool includeInherited)
         return localNames;
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE
 
 // ===================================================================== //
 // Feel free to add custom code below this line. It will be preserved by
 // the code generator.
 //
 // Just remember to wrap code in the appropriate delimiters:
-// 'PXR_NAMESPACE_OPEN_SCOPE', 'PXR_NAMESPACE_CLOSE_SCOPE'.
+// 'USDPROFILES_NAMESPACE_OPEN_SCOPE', 'USDPROFILES_NAMESPACE_CLOSE_SCOPE'.
 // ===================================================================== //
 // --(BEGIN CUSTOM CODE)--
 
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/usd/usdProfiles/tokens.h"
-#include "pxr/usd/usd/primRange.h"
-#include "pxr/usd/usd/schemaRegistry.h"
-#include "pxr/usd/usd/stage.h"
-#include "pxr/usd/sdf/fileFormat.h"
-#include "pxr/usd/sdf/layer.h"
-#include "pxr/base/tf/hash.h"
-#include "pxr/base/tf/type.h"
-#include "pxr/base/vt/array.h"
-#include "pxr/base/vt/dictionary.h"
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/usdProfiles/tokens.h>
+#include <pxr/usd/primRange.h>
+#include <pxr/usd/schemaRegistry.h>
+#include <pxr/usd/stage.h>
+#include <pxr/sdf/fileFormat.h>
+#include <pxr/sdf/layer.h>
+#include <pxr/tf/hash.h>
+#include <pxr/tf/type.h>
+#include <pxr/vt/array.h>
+#include <pxr/vt/dictionary.h>
 
 #include <unordered_map>
 #include <unordered_set>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 // Static key paths for the two top-level sub-dictionaries.
 // Dynamic leaf paths (e.g. per-capability) are built by _ExtendKey at runtime.
@@ -418,4 +418,4 @@ UsdProfilesClaimsAPI::IsCompatibleWith(
         profile, required, excepted, results);
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE

@@ -9,21 +9,22 @@
 
 /// \file usdProfiles/profileRegistry.h
 
-#include "pxr/usd/usdProfiles/api.h"
-#include "pxr/base/tf/type.h"
-#include "pxr/base/tf/weakBase.h"
-#include "pxr/base/tf/singleton.h"
-#include "pxr/base/tf/staticTokens.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/vt/dictionary.h"
-#include "pxr/base/js/types.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/api.h>
+#include <pxr/tf/type.h>
+#include <pxr/tf/weakBase.h>
+#include <pxr/tf/singleton.h>
+#include <pxr/tf/staticTokens.h>
+#include <pxr/tf/token.h>
+#include <pxr/vt/dictionary.h>
+#include <pxr/js/types.h>
 
 #include <memory>
 #include <set>
 #include <string>
 #include <utility>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 /// \class UsdProfileRegistry
 ///
@@ -262,7 +263,7 @@ private:
 
 USDPROFILES_API_TEMPLATE_CLASS(TfSingleton<UsdProfileRegistry>);
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE
 
 #endif // PXR_USD_PROFILE_REGISTRY_H
 

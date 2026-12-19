@@ -5,22 +5,22 @@
 // https://openusd.org/license.
 //
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/api.h"
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/usd/usdProfiles/tokens.h"
-#include "pxr/base/plug/plugin.h"
-#include "pxr/base/plug/registry.h"
-#include "pxr/base/js/json.h"
-#include "pxr/base/js/types.h"
-#include "pxr/base/tf/diagnostic.h"
-#include "pxr/base/tf/diagnosticTrap.h"
-#include "pxr/base/tf/hash.h"
-#include "pxr/base/tf/instantiateSingleton.h"
-#include "pxr/base/tf/iterator.h"
-#include "pxr/base/tf/stringUtils.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/vt/value.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/api.h>
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/usdProfiles/tokens.h>
+#include <pxr/plug/plugin.h>
+#include <pxr/plug/registry.h>
+#include <pxr/js/json.h>
+#include <pxr/js/types.h>
+#include <pxr/tf/diagnostic.h>
+#include <pxr/tf/diagnosticTrap.h>
+#include <pxr/tf/hash.h>
+#include <pxr/tf/instantiateSingleton.h>
+#include <pxr/tf/iterator.h>
+#include <pxr/tf/stringUtils.h>
+#include <pxr/tf/token.h>
+#include <pxr/vt/value.h>
 
 #include <cctype>
 #include <fstream>
@@ -31,7 +31,7 @@
 #include <unordered_set>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 TF_INSTANTIATE_SINGLETON(UsdProfileRegistry);
 TF_DEFINE_PRIVATE_TOKENS(_tokens,
@@ -1151,4 +1151,4 @@ Usd_ProfilesRegistryTestLoadFromFile(
     return Usd_ProfilesRegistryTestAccess::LoadFromFile(filePath, errors);
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE

@@ -9,7 +9,7 @@
 over "GLOBAL" (
     customData = {
         string libraryName      = "UsdProfiles"
-        string libraryPath      = "pxr/usd/usdProfiles"
+        string libraryPath      = "pxr/usdProfiles"
         dictionary libraryTokens = {
             dictionary enhancement = {
                 string doc = """Degradation class: capability improves quality but absence is allowable."""
@@ -105,10 +105,10 @@ class "ClaimsAPI"
         string className = "ClaimsAPI"
         token apiSchemaType = "singleApply"
         string extraIncludes = """
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/vt/array.h"
-#include "pxr/base/vt/dictionary.h"
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/tf/token.h>
+#include <pxr/vt/array.h>
+#include <pxr/vt/dictionary.h>
     """
     }
 )

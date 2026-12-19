@@ -5,27 +5,27 @@
 // https://openusd.org/license.
 //
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/usd/usdProfiles/claimsAPI.h"
-#include "pxr/usd/usd/stage.h"
-#include "pxr/usd/sdf/path.h"
-#include "pxr/base/tf/diagnostic.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/vt/array.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/usdProfiles/claimsAPI.h>
+#include <pxr/usd/stage.h>
+#include <pxr/sdf/path.h>
+#include <pxr/tf/diagnostic.h>
+#include <pxr/tf/token.h>
+#include <pxr/vt/array.h>
 
 #include <cstdio>
 #include <string>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 USDPROFILES_API void Usd_ProfilesRegistryTestClear();
 USDPROFILES_API bool Usd_ProfilesRegistryTestLoadFromFile(
     const std::string& filePath,
     std::vector<std::string>* errors = nullptr);
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDPROFILES_NAMESPACE_USING_DIRECTIVE
 
 using CR = UsdProfileRegistry::CapabilityResult;
 using QS = UsdProfileRegistry::QueryStatus;

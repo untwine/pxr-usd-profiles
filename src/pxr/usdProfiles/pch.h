@@ -8,8 +8,8 @@
 //
 
 #define TF_MAX_ARITY 7
-#include "pxr/pxr.h"
-#include "pxr/base/arch/defines.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/arch/defines.h>
 #if defined(ARCH_OS_LINUX)
 #include <unistd.h>
 #endif
@@ -80,5 +80,5 @@
 #include <tbb/task_arena.h>
 #include <tbb/task_group.h>
 #ifdef PXR_PYTHON_SUPPORT_ENABLED
-#include "pxr/base/tf/pySafePython.h"
+#include <pxr/tf/pySafePython.h>
 #endif // PXR_PYTHON_SUPPORT_ENABLED

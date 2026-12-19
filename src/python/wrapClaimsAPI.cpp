@@ -4,23 +4,23 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/usd/usdProfiles/claimsAPI.h"
-#include "pxr/usd/usd/schemaBase.h"
+#include <pxr/usdProfiles/claimsAPI.h>
+#include <pxr/usd/schemaBase.h>
 
-#include "pxr/usd/sdf/primSpec.h"
+#include <pxr/sdf/primSpec.h>
 
-#include "pxr/usd/usd/pyConversions.h"
-#include "pxr/base/tf/pyAnnotatedBoolResult.h"
-#include "pxr/base/tf/pyContainerConversions.h"
-#include "pxr/base/tf/pyResultConversions.h"
-#include "pxr/base/tf/pyUtils.h"
-#include "pxr/base/tf/wrapTypeHelpers.h"
+#include <pxr/usd/pyConversions.h>
+#include <pxr/tf/pyAnnotatedBoolResult.h>
+#include <pxr/tf/pyContainerConversions.h>
+#include <pxr/tf/pyResultConversions.h>
+#include <pxr/tf/pyUtils.h>
+#include <pxr/tf/wrapTypeHelpers.h>
 
-#include "pxr/external/boost/python.hpp"
+#include <pxr/boost/python.hpp>
 
 #include <string>
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDPROFILES_NAMESPACE_USING_DIRECTIVE
 
 using namespace pxr_boost::python;
 

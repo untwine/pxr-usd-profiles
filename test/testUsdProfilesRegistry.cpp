@@ -5,26 +5,26 @@
 // https://openusd.org/license.
 //
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/base/tf/diagnostic.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/js/types.h"
-#include "pxr/base/js/value.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/tf/diagnostic.h>
+#include <pxr/tf/token.h>
+#include <pxr/js/types.h>
+#include <pxr/js/value.h>
 
 #include <cstdio>
 #include <set>
 #include <string>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 USDPROFILES_API void Usd_ProfilesRegistryTestClear();
 USDPROFILES_API bool Usd_ProfilesRegistryTestLoadFromFile(
     const std::string& filePath,
     std::vector<std::string>* errors = nullptr);
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDPROFILES_NAMESPACE_USING_DIRECTIVE
 
 //----------------------------------------------------------------------------
 // Helpers

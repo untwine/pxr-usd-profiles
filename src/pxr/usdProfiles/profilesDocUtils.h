@@ -9,13 +9,13 @@
 
 /// \file usdProfiles/profilesDocUtils.h
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/api.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/api.h>
 
 #include <map>
 #include <string>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 /// Markdown report of all capabilities and profiles in the registry,
 /// grouped by subgraph tag. Two top-level sections:
@@ -45,6 +45,6 @@ USDPROFILES_API std::string UsdProfilesMermaid(
 /// are dashed. Subgraph tags become \c cluster_<tag> subgraphs.
 USDPROFILES_API std::string UsdProfilesDot();
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE
 
 #endif // PXR_USD_PROFILES_DOC_UTILS_H

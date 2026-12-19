@@ -16,13 +16,13 @@
 // 
 // XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/api.h"
-#include "pxr/base/tf/staticData.h"
-#include "pxr/base/tf/token.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/api.h>
+#include <pxr/tf/staticData.h>
+#include <pxr/tf/token.h>
 #include <vector>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 
 /// \class UsdProfilesTokensType
@@ -71,6 +71,6 @@ struct UsdProfilesTokensType {
 /// for use in all public USD API.  \sa UsdProfilesTokensType
 extern USDPROFILES_API TfStaticData<UsdProfilesTokensType> UsdProfilesTokens;
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE
 
 #endif

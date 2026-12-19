@@ -7,7 +7,7 @@
 #ifndef USDPROFILES_API_H
 #define USDPROFILES_API_H
 
-#include "pxr/base/arch/export.h"
+#include <pxr/arch/export.h>
 
 #if defined(PXR_STATIC)
 #   define USDPROFILES_API

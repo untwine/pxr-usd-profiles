@@ -4,16 +4,16 @@
 // Licensed under the terms set forth in the LICENSE.txt file available at
 // https://openusd.org/license.
 //
-#include "pxr/pxr.h"
+#include <pxr/usdProfiles/pxr.h>
 
-#include "pxr/usd/sdf/data.h"
-#include "pxr/usd/sdf/fileFormat.h"
+#include <pxr/sdf/data.h>
+#include <pxr/sdf/fileFormat.h>
 
-#include "pxr/base/tf/registryManager.h"
-#include "pxr/base/tf/staticTokens.h"
-#include "pxr/base/tf/type.h"
+#include <pxr/tf/registryManager.h>
+#include <pxr/tf/staticTokens.h>
+#include <pxr/tf/type.h>
 
-PXR_NAMESPACE_OPEN_SCOPE
+USDPROFILES_NAMESPACE_OPEN_SCOPE
 
 TF_DEFINE_PRIVATE_TOKENS(
     _Tokens,
@@ -55,4 +55,4 @@ TF_REGISTRY_FUNCTION(TfType)
     SDF_DEFINE_FILE_FORMAT(UsdProfilesTestPhonyFileFormat, SdfFileFormat);
 }
 
-PXR_NAMESPACE_CLOSE_SCOPE
+USDPROFILES_NAMESPACE_CLOSE_SCOPE

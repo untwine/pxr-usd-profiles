@@ -5,25 +5,25 @@
 // https://openusd.org/license.
 //
 
-#include "pxr/pxr.h"
-#include "pxr/usd/usdProfiles/claimsAPI.h"
-#include "pxr/usd/usdProfiles/profileRegistry.h"
-#include "pxr/usd/usdProfiles/tokens.h"
-#include "pxr/usd/usd/colorSpaceAPI.h"
-#include "pxr/usd/usd/colorSpaceDefinitionAPI.h"
-#include "pxr/usd/usd/schemaRegistry.h"
-#include "pxr/usd/usd/stage.h"
-#include "pxr/usd/sdf/path.h"
-#include "pxr/base/tf/diagnostic.h"
-#include "pxr/base/tf/token.h"
-#include "pxr/base/tf/type.h"
-#include "pxr/base/vt/dictionary.h"
+#include <pxr/usdProfiles/pxr.h>
+#include <pxr/usdProfiles/claimsAPI.h>
+#include <pxr/usdProfiles/profileRegistry.h>
+#include <pxr/usdProfiles/tokens.h>
+#include <pxr/usd/colorSpaceAPI.h>
+#include <pxr/usd/colorSpaceDefinitionAPI.h>
+#include <pxr/usd/schemaRegistry.h>
+#include <pxr/usd/stage.h>
+#include <pxr/sdf/path.h>
+#include <pxr/tf/diagnostic.h>
+#include <pxr/tf/token.h>
+#include <pxr/tf/type.h>
+#include <pxr/vt/dictionary.h>
 
 #include <cstdio>
 #include <set>
 #include <string>
 
-PXR_NAMESPACE_USING_DIRECTIVE
+USDPROFILES_NAMESPACE_USING_DIRECTIVE
 
 //----------------------------------------------------------------------------
 // TestSeededCapabilityGraph
